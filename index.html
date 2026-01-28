@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>GovStatus - Erode</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="center">
+
+  <div class="card">
+    <h2>GovStatus</h2>
+    <p class="subtitle">Check services before visiting office</p>
+
+<h2>Select Office (Erode District)</h2>
+
+<label>Office</label><br>
+<select id="office">
+  <option value="">Select Office</option>
+  <option>Tahsildar Office</option>
+  <option>Bank</option>
+  <option>RTO</option>
+</select>
+
+<br><br>
+
+<label>Area</label><br>
+<select id="area">
+  <option value="">Select Area</option>
+  <option>Bhavani</option>
+  <option>Gobichettipalayam</option>
+  <option>Perundurai</option>
+  <option>Sathyamangalam</option>
+  <option>Anthiyur</option>
+</select>
+
+<br><br>
+
+<button onclick="go()">Check Services</button>
+
+<script>
+function go() {
+  var office = document.getElementById("office").value;
+  var area = document.getElementById("area").value;
+
+  if (office === "" || area === "") {
+    alert("Office and Area select pannunga");
+    return;
+  }
+
+  localStorage.setItem("office", office);
+  localStorage.setItem("district", "Erode");
+  localStorage.setItem("area", area);
+
+  window.location.href = "services.html";
+}
+</script>
+</div>
+</body>
+</html>
+
+

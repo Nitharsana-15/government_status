@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Officer Signup</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="center">
+
+<div class="card">
+
+  <h2>Officer Registration</h2>
+  <p class="subtitle">
+    Government Service Management System
+  </p>
+
+  <label>Username</label>
+  <input type="text" id="su_user" placeholder="Enter officer username">
+
+  <label>Password</label>
+  <input type="password" id="su_pass" placeholder="Create password">
+
+  <button type="button" onclick="signup()">
+    Create Account
+  </button>
+
+  <div id="msg" class="success"></div>
+
+  <p class="link">
+    Already registered?
+    <a href="login.html">Login here</a>
+  </p>
+
+</div>
+
+<script>
+function signup() {
+  var user = document.getElementById("su_user").value;
+  var pass = document.getElementById("su_pass").value;
+
+  if (!user || !pass) {
+    showMsg("Please fill all fields", false);
+    return;
+  }
+
+  var officers =
+    JSON.parse(localStorage.getItem("OFFICERS")) || [];
+
+  var exists = officers.find(o => o.username === user);
+  if (exists) {
+    showMsg("Username already exists", false);
+    return;
+  }
+
+  officers.push({ username: user, password: pass });
+  localStorage.setItem("OFFICERS", JSON.stringify(officers));
+
+  showMsg("Account created successfully. Please login.", true);
+
+  document.getElementById("su_user").value = "";
+  document.getElementById("su_pass").value = "";
+}
+
+function showMsg(text, success) {
+  var msg = document.getElementById("msg");
+  msg.style.display = "block";
+  msg.innerText = text;
+
+  if (success) {
+    msg.style.background = "#e6f4e6";
+    msg.style.color = "#0b7d0b";
+  } else {
+    msg.style.background = "#fdeaea";
+    msg.style.color = "#b30000";
+  }
+}
+</script>
+
+</body>
+</html>
+
+

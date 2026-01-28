@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Services</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="center">
+
+<div class="card wide">
+
+  <h2 id="officeTitle"></h2>
+  <p class="subtitle" id="location"></p>
+
+  <div id="servicesContainer"></div>
+
+</div>
+
+<script>
+var office = localStorage.getItem("office");
+var district = localStorage.getItem("district");
+var area = localStorage.getItem("area");
+
+document.getElementById("officeTitle").innerText = office;
+document.getElementById("location").innerText =
+  area + ", " + district + " District";
+
+/* SERVICES MASTER DATA */
+var services = {
+  "Tahsildar Office": [
+    { name: "Income Certificate", status: "Available" },
+    { name: "Community Certificate", status: "Available" }
+  ],
+  "Bank": [
+    { name: "Account Opening", status: "Available" },
+    { name: "Loan Application", status: "Available" },
+    { name: "Passbook Update", status: "Available" }
+  ],
+  "RTO": [
+    { name: "Driving License", status: "Available" },
+    { name: "Learner License", status: "Available" },
+    { name: "Vehicle Registration", status: "Available" },
+    { name: "Address Change", status: "Available" },
+    { name: "Ownership Transfer", status: "Available" }
+  ]
+};
+
+var container = document.getElementById("servicesContainer");
+
+/* DISPLAY EACH SERVICE ONE BY ONE */
+services[office].forEach(function(service) {
+
+  var key = office + "_" + area + "_" + service.name;
+  var savedData = localStorage.getItem(key);
+
+  var finalStatus = service.status;
+  var updatedTime = "Not updated yet";
+
+  if (savedData) {
+    var obj = JSON.parse(savedData);
+    finalStatus = obj.status;
+    updatedTime = obj.updatedAt;
+  }
+
+  var card = document.createElement("div");
+  card.className = "service-card";
+
+  card.innerHTML = `
+    <div class="service-title">${service.name}</div>
+
+    <div class="service-row">
+      <span class="label">Status</span>
+      <span class="status ${finalStatus === "Available" ? "ok" : "no"}">
+        ${finalStatus}
+      </span>
+    </div>
+
+    <div class="service-row">
+      <span class="label">Last Updated</span>
+      <span>${updatedTime}</span>
+    </div>
+  `;
+
+  container.appendChild(card);
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+
+

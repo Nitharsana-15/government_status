@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="center">
+
+<script>
+if (localStorage.getItem("loggedIn") !== "yes") {
+  window.location.href = "login.html";
+}
+</script>
+
+<div class="card wide">
+
+  <h2>Admin Panel</h2>
+  <p class="subtitle">Update Government Service Availability</p>
+
+  <label>Office</label>
+  <select id="office" onchange="loadServices()">
+    <option value="">Select Office</option>
+    <option>Tahsildar Office</option>
+    <option>Bank</option>
+    <option>RTO</option>
+  </select>
+
+  <label>Area</label>
+  <select id="area">
+    <option>Bhavani</option>
+    <option>Gobichettipalayam</option>
+    <option>Perundurai</option>
+    <option>Sathyamangalam</option>
+    <option>Anthiyur</option>
+  </select>
+
+  <label>Service</label>
+  <select id="service"></select>
+
+  <label>Status</label>
+  <select id="status">
+    <option>Available</option>
+    <option>Not Available</option>
+  </select>
+<button type="button" onclick="saveService()">Save</button>
+
+<button type="button"
+        onclick="logout()"
+        class="logout-btn">
+  Logout
+</button>
+
+<div id="msg" class="success"></div>
+
+
+<script>
+var officeServices = {
+  "Tahsildar Office": [
+    "Income Certificate",
+    "Community Certificate"
+  ],
+  "Bank": [
+    "Account Opening",
+    "Loan Application",
+    "Passbook Update"
+  ],
+  "RTO": [
+    "Driving License",
+    "Learner License",
+    "Vehicle Registration",
+    "Address Change",
+    "Ownership Transfer"
+  ]
+};
+
+function loadServices() {
+  var office = document.getElementById("office").value;
+  var service = document.getElementById("service");
+  service.innerHTML = "";
+
+  if (!officeServices[office]) return;
+
+  officeServices[office].forEach(function(s) {
+    var opt = document.createElement("option");
+    opt.text = s;
+    opt.value = s;
+    service.appendChild(opt);
+  });
+}
+function saveService() {
+  var office = document.getElementById("office").value;
+  var area = document.getElementById("area").value;
+  var service = document.getElementById("service").value;
+  var status = document.getElementById("status").value;
+
+  if (!office || !service) {
+    alert("Select Office and Service");
+    return;
+  }
+
+  var officer = localStorage.getItem("loggedOfficer");
+
+  // current date & time
+  var now = new Date();
+  var time =
+    now.toLocaleDateString() + " " +
+    now.toLocaleTimeString();
+
+  var key = office + "_" + area + "_" + service;
+
+  // save full info as object
+  var data = {
+    status: status,
+    updatedBy: officer,
+    updatedAt: time
+  };
+
+  localStorage.setItem(key, JSON.stringify(data));
+
+  var msg = document.getElementById("msg");
+  msg.innerHTML =
+    "✔ Saved Successfully<br>" +
+    "<small>Last updated by: " + officer +
+    "<br>Time: " + time + "</small>";
+  msg.style.display = "block";
+
+  setTimeout(() => msg.style.display = "none", 4000);
+}
+
+function logout() {
+  localStorage.removeItem("loggedIn");
+  localStorage.removeItem("loggedOfficer");
+  window.location.href = "login.html";
+}
+
+</script>
+
+</body>
+</html>
+
+
+
+

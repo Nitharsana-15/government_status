@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Officer Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="center">
+
+<div class="card">
+  <h2>Officer Login</h2>
+
+  <label>Username</label>
+  <input type="text" id="li_user">
+
+  <label>Password</label>
+  <input type="password" id="li_pass">
+
+  <button type="button" onclick="login()">Login</button>
+
+  <p id="msg" class="error"></p>
+
+  <p class="link">
+    New officer?
+    <a href="signup.html">Create account</a>
+  </p>
+</div>
+
+<script>
+function login() {
+  var user = document.getElementById("li_user").value;
+  var pass = document.getElementById("li_pass").value;
+
+  var officers =
+    JSON.parse(localStorage.getItem("OFFICERS")) || [];
+
+  var valid = officers.find(
+    o => o.username === user && o.password === pass
+  );
+
+  if (valid) {
+    localStorage.setItem("loggedIn", "yes");
+    localStorage.setItem("loggedOfficer", user);
+    window.location.href = "admin.html";
+  } else {
+    alert("Invalid username or password");
+  }
+}
+
+</script>
+
+</body>
+</html>
+
+

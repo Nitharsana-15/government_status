@@ -1,0 +1,192 @@
+/* ===== GLOBAL ===== */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f3f6f9;
+  color: #333;
+}
+
+/* Center layout for forms */
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* ===== CARD (Govt portal style) ===== */
+.card {
+  background: #ffffff;
+  padding: 24px;
+  width: 360px;
+  border-radius: 6px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+}
+
+.card.wide {
+  width: 420px;
+}
+
+/* ===== HEADINGS ===== */
+h2 {
+  margin-top: 0;
+  text-align: center;
+  color: #0b3c5d;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 18px;
+}
+
+/* ===== LABELS & INPUTS ===== */
+label {
+  font-weight: 600;
+  font-size: 14px;
+  margin-top: 10px;
+  display: block;
+}
+
+input, select {
+  width: 100%;
+  padding: 9px;
+  margin-top: 6px;
+  margin-bottom: 14px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+/* ===== BUTTONS ===== */
+button {
+  width: 100%;
+  padding: 11px;
+  background: #0b3c5d;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #08314d;
+}
+
+/* ===== LOGOUT BUTTON ===== */
+.logout-btn {
+  background: #a00000;
+  margin-top: 12px;   /* 🔥 gap from Save button */
+}
+
+.logout-btn:hover {
+  background: #7a0000;
+}
+
+/* ===== SUCCESS / ERROR MESSAGE ===== */
+.success {
+  display: none;
+  margin-top: 15px;
+  padding: 10px;
+  background: #e6f4e6;
+  color: #0b7d0b;
+  text-align: center;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.error {
+  color: #b00000;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* ===== LINKS ===== */
+.link {
+  text-align: center;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+/* ===== SERVICES LIST ===== */
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 15px;
+}
+
+li {
+  background: #ffffff;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  font-size: 14px;
+}
+
+
+/* ===== SERVICE CARD STYLE ===== */
+.service-card {
+  background: #ffffff;
+  padding: 16px;
+  margin-bottom: 14px;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.service-title {
+  font-weight: bold;
+  font-size: 15px;
+  color: #0b3c5d;
+  margin-bottom: 10px;
+}
+
+.service-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.label {
+  color: #555;
+}
+
+/* STATUS BADGES */
+.status {
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.status.ok {
+  background: #e6f4e6;
+  color: #0b7d0b;
+}
+
+.status.no {
+  background: #fdeaea;
+  color: #b30000;
+}
+input::placeholder {
+  color: #999;
+}
+
+.card {
+  animation: fadeIn 0.4s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
